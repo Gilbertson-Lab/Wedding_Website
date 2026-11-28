@@ -36,11 +36,11 @@ window.PC = {
   sb: function (path, opts) {
     var c = window.PC_CONFIG || {};
     opts = opts || {};
-    var headers = Object.assign({
-      apikey: c.supabaseKey,
-      Authorization: 'Bearer ' + c.supabaseKey,
-      'Content-Type': 'application/json'
-    }, opts.headers || {});
+    var headers = { apikey: c.supabaseKey, 'Content-Type': 'application/json' };
+    // Older anon keys are JWTs and can also go in Authorization.
+    // New publishable keys (sb_publishable_...) must only go in apikey, or Supabase rejects the request.
+    if (c.supabaseKey && c.supabaseKey.indexOf('eyJ') === 0) headers.Authorization = 'Bearer ' + c.supabaseKey;
+    headers = Object.assign(headers, opts.headers || {});
     return fetch(c.supabaseUrl.replace(/\/$/, '') + path, {
       method: opts.method || 'GET',
       headers: headers,

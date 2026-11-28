@@ -191,7 +191,10 @@ class Component extends DCLogic {
   }
   headers() {
     var c = this.cfg();
-    return { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' };
+    var h = { apikey: c.key, 'Content-Type': 'application/json' };
+    // Only older JWT anon keys go in Authorization. Publishable keys go in apikey alone.
+    if (c.key && c.key.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + c.key;
+    return h;
   }
   load() {
     var self = this;
