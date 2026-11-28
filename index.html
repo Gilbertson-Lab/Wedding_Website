@@ -9,6 +9,37 @@
 <style>
 body{margin:0;background:#FFF7E8}
 a{color:#C2401F}a:hover{color:#8E2C14}
+.pc-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;background:#120B07;animation:pcOut .7s ease 6.3s forwards}
+.pc-psy{position:absolute;inset:-60%;background:conic-gradient(from 0deg,#C2401F,#FFC93C,#FFC2CF,#3A8C98,#CDEBC0,#FF8FA3,#FFC93C,#C2401F);animation:pcSpin 5s linear infinite,pcHue 1.6s linear infinite}
+.pc-rings{position:absolute;inset:-40%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,247,232,.45) 0 22px,rgba(255,247,232,0) 22px 58px);animation:pcPulse 1.2s ease-in-out infinite alternate}
+.pc-food{position:absolute;animation:pcBurst .9s cubic-bezier(.2,1.6,.4,1) backwards,pcFloat 2.4s ease-in-out infinite alternate}
+.pc-food svg{display:block;width:100%;height:100%;animation:pcTwirl 3s linear infinite}
+.pc-scene{position:absolute;left:50%;top:44%;width:min(96vw,820px);transform:translate(-50%,-50%)}
+.pc-scene svg{display:block;width:100%;height:auto;overflow:visible}
+.pc-pat{animation:pcFly 1.9s cubic-bezier(.3,.1,.3,1) 1.3s backwards}
+.pc-claire{animation:pcRun 1s cubic-bezier(.2,1.3,.4,1) 2s backwards,pcBob .5s ease-in-out 3s infinite alternate}
+.pc-ball{animation:pcHide .01s linear 3.2s forwards}
+.pc-drop{opacity:0;animation:pcDrop .7s ease-in 3.2s forwards}
+.pc-net{transform-box:fill-box;transform-origin:50% 0;animation:pcSwish .5s ease-out 3.25s}
+.pc-flash{position:absolute;inset:0;background:#FFF7E8;opacity:0;animation:pcFlash .6s ease-out 3.2s}
+.pc-title{position:absolute;left:0;right:0;bottom:4vh;text-align:center;font-family:'Shrikhand',Georgia,serif;font-size:clamp(40px,8vw,96px);color:#FFC93C;-webkit-text-stroke:3px #3A2416;text-shadow:6px 6px 0 #C2401F;animation:pcPop .7s cubic-bezier(.2,1.6,.4,1) 3.4s backwards}
+.pc-skip{position:absolute;right:20px;top:18px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;color:#FFF7E8;background:rgba(18,11,7,.55);padding:8px 14px;border-radius:999px}
+@media (max-aspect-ratio:3/4){.pc-scene{width:128vw;left:46%}.pc-food{scale:.6}.pc-title{-webkit-text-stroke:2px #3A2416;text-shadow:4px 4px 0 #C2401F}}
+@keyframes pcSpin{to{transform:rotate(360deg)}}
+@keyframes pcHue{to{filter:hue-rotate(360deg)}}
+@keyframes pcPulse{from{transform:scale(.9)}to{transform:scale(1.15)}}
+@keyframes pcBurst{from{transform:scale(0) rotate(-180deg);opacity:0}}
+@keyframes pcFloat{to{translate:0 -26px}}
+@keyframes pcTwirl{to{transform:rotate(360deg)}}
+@keyframes pcFly{0%{transform:translate(-520px,420px) rotate(-30deg)}70%{transform:translate(-40px,-30px) rotate(-6deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes pcRun{from{transform:translate(380px,60px);opacity:0}}
+@keyframes pcBob{to{transform:translateY(-8px)}}
+@keyframes pcHide{to{opacity:0}}
+@keyframes pcDrop{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(150px)}}
+@keyframes pcSwish{40%{transform:scaleY(1.35) scaleX(.85)}}
+@keyframes pcFlash{30%{opacity:.85}}
+@keyframes pcPop{from{transform:scale(0) rotate(-12deg);opacity:0}}
+@keyframes pcOut{to{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
@@ -89,7 +120,7 @@ a{color:#C2401F}a:hover{color:#8E2C14}
       <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
         <p style="margin: 0; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #3A2416">Where you’re sleeping</p>
         <h2 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1">{{lodging.name}}</h2>
-        <p style="margin: 0; font-size: 19px; line-height: 1.5">Everyone is either at the villa or right next door, so you can walk to everything.</p>
+        <p style="margin: 0; font-size: 19px; line-height: 1.5">Everyone is either at the villa or right next door, so you can walk to everything. Your stay is on us.</p>
         <dl style="margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
           <div><dt style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A2416; font-weight: 700">Address</dt><dd style="margin: 6px 0 0; font-size: 17px">{{lodging.address}}</dd></div>
           <div><dt style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A2416; font-weight: 700">Check in / out</dt><dd style="margin: 6px 0 0; font-size: 17px">{{lodging.dates}}</dd></div>
@@ -170,6 +201,74 @@ a{color:#C2401F}a:hover{color:#8E2C14}
     </div>
   </footer>
   </sc-if>
+  <sc-if value="{{showIntro}}" hint-placeholder-val="{{ false }}">
+    <div class="pc-intro" onClick="{{skipIntro}}" role="presentation">
+      <div class="pc-psy"></div>
+      <div class="pc-rings"></div>
+      <div class="pc-food" style="left: 4%; top: 8%; width: 90px; height: 90px; animation-delay: 0.0s, 0.90s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#8B4A2B" stroke="#3A2416" stroke-width="5"/><circle cx="36" cy="40" r="6" fill="#5E2F18"/><circle cx="62" cy="58" r="7" fill="#5E2F18"/><circle cx="58" cy="32" r="4" fill="#5E2F18"/><path d="M28 30 Q38 20 50 22" stroke="#D9A07A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 62 Q34 74 30 86" stroke="#C2401F" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="pc-food" style="left: 80%; top: 6%; width: 120px; height: 120px; animation-delay: 0.15s, 1.05s"><svg viewBox="0 0 100 100"><path d="M50 94 L12 18 Q50 2 88 18 Z" fill="#FFC93C" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/><path d="M12 18 Q50 2 88 18" stroke="#D98B3A" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="44" cy="36" r="8" fill="#C2401F"/><circle cx="62" cy="44" r="7" fill="#C2401F"/><circle cx="50" cy="62" r="6" fill="#C2401F"/><circle cx="34" cy="52" r="3" fill="#2E7D6B"/><circle cx="60" cy="28" r="3" fill="#2E7D6B"/></svg></div>
+      <div class="pc-food" style="left: 6%; top: 62%; width: 130px; height: 130px; animation-delay: 0.3s, 1.20s"><svg viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-width="6"><path d="M10 50 Q22 20 36 50 T62 50 T90 50" stroke="#3A2416" stroke-width="10"/><path d="M10 50 Q22 20 36 50 T62 50 T90 50" stroke="#F5D76E"/><path d="M14 66 Q28 40 42 66 T70 66 T92 62" stroke="#3A2416" stroke-width="10"/><path d="M14 66 Q28 40 42 66 T70 66 T92 62" stroke="#F5D76E"/><path d="M18 34 Q30 12 46 34 T74 30" stroke="#3A2416" stroke-width="10"/><path d="M18 34 Q30 12 46 34 T74 30" stroke="#F5D76E"/></g><circle cx="58" cy="58" r="12" fill="#8B4A2B" stroke="#3A2416" stroke-width="4"/></svg></div>
+      <div class="pc-food" style="left: 84%; top: 58%; width: 100px; height: 100px; animation-delay: 0.45s, 1.35s"><svg viewBox="0 0 100 100"><path d="M50 94 L12 18 Q50 2 88 18 Z" fill="#FFC93C" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/><path d="M12 18 Q50 2 88 18" stroke="#D98B3A" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="44" cy="36" r="8" fill="#C2401F"/><circle cx="62" cy="44" r="7" fill="#C2401F"/><circle cx="50" cy="62" r="6" fill="#C2401F"/><circle cx="34" cy="52" r="3" fill="#2E7D6B"/><circle cx="60" cy="28" r="3" fill="#2E7D6B"/></svg></div>
+      <div class="pc-food" style="left: 46%; top: 3%; width: 70px; height: 70px; animation-delay: 0.6s, 1.50s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#8B4A2B" stroke="#3A2416" stroke-width="5"/><circle cx="36" cy="40" r="6" fill="#5E2F18"/><circle cx="62" cy="58" r="7" fill="#5E2F18"/><circle cx="58" cy="32" r="4" fill="#5E2F18"/><path d="M28 30 Q38 20 50 22" stroke="#D9A07A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 62 Q34 74 30 86" stroke="#C2401F" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="pc-food" style="left: 70%; top: 78%; width: 110px; height: 110px; animation-delay: 0.75s, 1.65s"><svg viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-width="6"><path d="M10 50 Q22 20 36 50 T62 50 T90 50" stroke="#3A2416" stroke-width="10"/><path d="M10 50 Q22 20 36 50 T62 50 T90 50" stroke="#F5D76E"/><path d="M14 66 Q28 40 42 66 T70 66 T92 62" stroke="#3A2416" stroke-width="10"/><path d="M14 66 Q28 40 42 66 T70 66 T92 62" stroke="#F5D76E"/><path d="M18 34 Q30 12 46 34 T74 30" stroke="#3A2416" stroke-width="10"/><path d="M18 34 Q30 12 46 34 T74 30" stroke="#F5D76E"/></g><circle cx="58" cy="58" r="12" fill="#8B4A2B" stroke="#3A2416" stroke-width="4"/></svg></div>
+      <div class="pc-food" style="left: 22%; top: 80%; width: 80px; height: 80px; animation-delay: 0.9s, 1.80s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#8B4A2B" stroke="#3A2416" stroke-width="5"/><circle cx="36" cy="40" r="6" fill="#5E2F18"/><circle cx="62" cy="58" r="7" fill="#5E2F18"/><circle cx="58" cy="32" r="4" fill="#5E2F18"/><path d="M28 30 Q38 20 50 22" stroke="#D9A07A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 62 Q34 74 30 86" stroke="#C2401F" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="pc-food" style="left: 28%; top: 12%; width: 80px; height: 80px; animation-delay: 1.05s, 1.95s"><svg viewBox="0 0 100 100"><path d="M50 94 L12 18 Q50 2 88 18 Z" fill="#FFC93C" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/><path d="M12 18 Q50 2 88 18" stroke="#D98B3A" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="44" cy="36" r="8" fill="#C2401F"/><circle cx="62" cy="44" r="7" fill="#C2401F"/><circle cx="50" cy="62" r="6" fill="#C2401F"/><circle cx="34" cy="52" r="3" fill="#2E7D6B"/><circle cx="60" cy="28" r="3" fill="#2E7D6B"/></svg></div>
+      <div class="pc-food" style="left: 62%; top: 14%; width: 90px; height: 90px; animation-delay: 1.2s, 2.10s"><svg viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-width="6"><path d="M10 50 Q22 20 36 50 T62 50 T90 50" stroke="#3A2416" stroke-width="10"/><path d="M10 50 Q22 20 36 50 T62 50 T90 50" stroke="#F5D76E"/><path d="M14 66 Q28 40 42 66 T70 66 T92 62" stroke="#3A2416" stroke-width="10"/><path d="M14 66 Q28 40 42 66 T70 66 T92 62" stroke="#F5D76E"/><path d="M18 34 Q30 12 46 34 T74 30" stroke="#3A2416" stroke-width="10"/><path d="M18 34 Q30 12 46 34 T74 30" stroke="#F5D76E"/></g><circle cx="58" cy="58" r="12" fill="#8B4A2B" stroke="#3A2416" stroke-width="4"/></svg></div>
+      <div class="pc-food" style="left: 90%; top: 34%; width: 70px; height: 70px; animation-delay: 1.35s, 2.25s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#8B4A2B" stroke="#3A2416" stroke-width="5"/><circle cx="36" cy="40" r="6" fill="#5E2F18"/><circle cx="62" cy="58" r="7" fill="#5E2F18"/><circle cx="58" cy="32" r="4" fill="#5E2F18"/><path d="M28 30 Q38 20 50 22" stroke="#D9A07A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 62 Q34 74 30 86" stroke="#C2401F" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="pc-food" style="left: 2%; top: 36%; width: 90px; height: 90px; animation-delay: 1.5s, 2.40s"><svg viewBox="0 0 100 100"><path d="M50 94 L12 18 Q50 2 88 18 Z" fill="#FFC93C" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"/><path d="M12 18 Q50 2 88 18" stroke="#D98B3A" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="44" cy="36" r="8" fill="#C2401F"/><circle cx="62" cy="44" r="7" fill="#C2401F"/><circle cx="50" cy="62" r="6" fill="#C2401F"/><circle cx="34" cy="52" r="3" fill="#2E7D6B"/><circle cx="60" cy="28" r="3" fill="#2E7D6B"/></svg></div>
+      <div class="pc-food" style="left: 50%; top: 84%; width: 64px; height: 64px; animation-delay: 1.65s, 2.55s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#8B4A2B" stroke="#3A2416" stroke-width="5"/><circle cx="36" cy="40" r="6" fill="#5E2F18"/><circle cx="62" cy="58" r="7" fill="#5E2F18"/><circle cx="58" cy="32" r="4" fill="#5E2F18"/><path d="M28 30 Q38 20 50 22" stroke="#D9A07A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 62 Q34 74 30 86" stroke="#C2401F" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="pc-scene">
+        <svg viewBox="0 0 800 600" aria-hidden="true">
+          <!-- hoop -->
+          <rect x="716" y="120" width="18" height="480" fill="#3A2416"/>
+          <rect x="640" y="140" width="90" height="14" fill="#3A2416"/>
+          <rect x="470" y="70" width="190" height="130" rx="8" fill="#FFF7E8" stroke="#3A2416" stroke-width="6"/>
+          <rect x="525" y="120" width="80" height="60" fill="none" stroke="#C2401F" stroke-width="6"/>
+          <g class="pc-net"><path d="M514 215 L530 290 L590 290 L606 215 M530 215 L546 290 M560 215 L560 290 M590 215 L574 290 M520 245 L600 245 M526 270 L594 270" stroke="#FFF7E8" stroke-width="4" fill="none" stroke-linejoin="round"/></g>
+          <ellipse cx="560" cy="214" rx="50" ry="9" fill="none" stroke="#C2401F" stroke-width="8"/>
+          <!-- Pat, flying in for the dunk -->
+          <g class="pc-pat">
+            <g transform="translate(506 252)">
+              <path d="M-12 60 L-44 92 L-76 78" stroke="#F2C9A6" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 60 L22 104 L-4 132" stroke="#F2C9A6" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="-80" cy="78" r="10" fill="#3A2416"/><circle cx="-8" cy="136" r="10" fill="#3A2416"/>
+              <rect x="-30" y="34" width="60" height="34" rx="10" fill="#3A2416"/>
+              <path d="M-20 -36 L-58 -8" stroke="#F2C9A6" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <rect x="-30" y="-48" width="60" height="92" rx="22" fill="#C2401F" stroke="#3A2416" stroke-width="4"/>
+              <path d="M20 -36 L50 -98" stroke="#F2C9A6" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <g class="pc-ball"><circle cx="54" cy="-116" r="18" fill="#E8792B" stroke="#3A2416" stroke-width="4"/><path d="M36 -116 H72 M54 -134 V-98" stroke="#3A2416" stroke-width="3"/></g>
+              <circle cx="4" cy="-74" r="25" fill="#F2C9A6" stroke="#3A2416" stroke-width="4"/>
+              <path d="M-21 -80 Q-18 -108 6 -104 Q32 -104 30 -80 Q20 -94 6 -90 Q-8 -96 -21 -80 Z" fill="#3A2416"/>
+              <circle cx="-4" cy="-74" r="3" fill="#3A2416"/><circle cx="14" cy="-74" r="3" fill="#3A2416"/>
+              <path d="M-4 -62 Q5 -54 14 -62" stroke="#3A2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g class="pc-drop"><circle cx="560" cy="200" r="18" fill="#E8792B" stroke="#3A2416" stroke-width="4"/><path d="M542 200 H578 M560 182 V218" stroke="#3A2416" stroke-width="3"/></g>
+          <!-- Claire, out front, arms wide -->
+          <g class="pc-claire">
+            <g transform="translate(250 420) scale(1.18)">
+              <path d="M-12 44 L-24 100 L-18 148" stroke="#F2C9A6" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 44 L36 94 L58 128" stroke="#F2C9A6" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="-18" cy="152" r="10" fill="#3A2416"/><circle cx="62" cy="132" r="10" fill="#3A2416"/>
+              <path d="M-26 -38 L-74 -64 L-118 -44" stroke="#F2C9A6" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 -38 L74 -64 L118 -44" stroke="#F2C9A6" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-34 -36 Q-40 -86 0 -112 Q40 -86 34 -36 Z" fill="#6B3A22"/>
+              <rect x="-30" y="-50" width="60" height="96" rx="24" fill="#3A8C98" stroke="#3A2416" stroke-width="4"/>
+              <path d="M-30 30 L-38 56 L38 56 L30 30 Z" fill="#3A2416"/>
+              <circle cx="0" cy="-80" r="26" fill="#F2C9A6" stroke="#3A2416" stroke-width="4"/>
+              <path d="M-27 -84 Q-24 -112 0 -110 Q26 -112 27 -84 Q14 -100 0 -96 Q-14 -100 -27 -84 Z" fill="#6B3A22"/>
+              <path d="M-14 -84 Q-9 -89 -4 -84 M4 -84 Q9 -89 14 -84" stroke="#3A2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="0" cy="-66" rx="8" ry="10" fill="#3A2416"/>
+              <ellipse cx="0" cy="-62" rx="5" ry="4" fill="#FF8FA3"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="pc-flash"></div>
+      <div class="pc-title">Benvenuti!</div>
+      <div class="pc-skip">Tap to skip</div>
+    </div>
+  </sc-if>
 </div>
 </template>
 <div id="dc-root"></div>
@@ -198,7 +297,17 @@ class Component extends DCLogic {
     var hit = this.parties().filter(function (p) { return p.pw.toLowerCase() === pw; })[0];
     if (!hit) { this.setState({ err: true }); return; }
     try { window.localStorage.setItem('pcParty', hit.id); } catch (x) {}
-    this.setState({ partyId: hit.id, err: false, pw: '' });
+    this.setState({ partyId: hit.id, err: false, pw: '', showIntro: this.firstVisit() });
+  }
+  // The intro plays every time someone logs in with their password.
+  firstVisit() {
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+    if (reduce) return false;
+    var self = this;
+    clearTimeout(this.introTimer);
+    this.introTimer = setTimeout(function () { self.setState({ showIntro: false }); }, 7100);
+    return true;
   }
   signOut() {
     try { window.localStorage.removeItem('pcParty'); } catch (x) {}
@@ -273,7 +382,7 @@ class Component extends DCLogic {
       { id: 'f0b9f8aa6b893823a5140fc2624957b0', alt: 'Claire with family at an outdoor table', pos: 'center 45%' },
       { id: '063ccc9de74cd7998af8e66bed140a95', alt: 'Claire sprawled out on a rock at a mountain overlook', pos: 'center 60%' }
     ];
-    const cur = this.state.slide;
+    const cur = this.state.slide % photos.length;
     const slides = photos.map(function (p, i) {
       return { src: 'img/' + p.id + '.jpg', alt: p.alt, pos: p.pos, opacity: i === cur ? '1' : '0', hidden: i === cur ? 'false' : 'true' };
     });
@@ -339,6 +448,8 @@ class Component extends DCLogic {
       err: this.state.err,
       onPw: function (e) { self.setState({ pw: e.target.value, err: false }); },
       onLogin: function () { self.login(); },
+      showIntro: !!this.state.showIntro,
+      skipIntro: function () { clearTimeout(self.introTimer); self.setState({ showIntro: false }); },
       onKey: function (e) { if (e && e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); self.login(); } },
       signOut: function () { self.signOut(); }
     };
