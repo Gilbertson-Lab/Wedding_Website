@@ -208,11 +208,34 @@
     }
   }
 
+  // Maps: below their design width, scale the whole map down as one picture,
+  // so labels keep their places instead of crowding together on phones.
+  var fitStyle = null;
+  function fitMaps() {
+    var figs = document.querySelectorAll('figure[data-map]');
+    if (!figs.length) return;
+    if (!fitStyle) { fitStyle = document.createElement('style'); document.head.appendChild(fitStyle); }
+    var css = '';
+    for (var i = 0; i < figs.length; i++) {
+      var f = figs[i];
+      var w = f.clientWidth, h = f.clientHeight;
+      var W = Number(f.getAttribute('data-map-w')) || 600;
+      if (!w || w >= W) continue;
+      var s = w / W;
+      css += 'figure[data-map="' + f.getAttribute('data-map') + '"]>.pc-stage{inset:auto!important;left:0;top:0;' +
+        'width:' + W + 'px;height:' + (h / s).toFixed(1) + 'px;transform:scale(' + s.toFixed(4) + ');transform-origin:0 0}';
+    }
+    if (fitStyle.textContent !== css) fitStyle.textContent = css;
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitMaps, 100); });
+
   function draw() {
     var inst = mounted.inst;
     var vals = inst.renderVals() || {};
     var fresh = renderList(mounted.tpl.content.childNodes, vals, []);
     morph(mounted.root, fresh);
+    fitMaps();
   }
 
   window.DC = {
