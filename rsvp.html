@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RSVP · Pat &amp; Claire</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Shrikhand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7E8}
+a{color:#C2401F}a:hover{color:#8E2C14}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A2416; background: #FFF7E8; min-height: 100vh">
+
+  <header style="background: #FFC93C; color: #3A2416">
+    <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="font-family: 'Shrikhand', Georgia, serif; font-size: 28px; color: #C2401F; text-decoration: none">Pat &amp; Claire</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <a href="index.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Your Trip</a>
+        <a href="rsvp.html" style="color: #FFF7E8; background: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px">RSVP</a>
+        <a href="guide.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Lucca Guide</a>
+        <a href="travel.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Travel &amp; FAQ</a>
+        <a href="photos.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Photobook</a>
+        <a href="songs.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Songs</a>
+      </div>
+    </nav>
+  </header>
+
+  <section style="max-width: 880px; margin: 0 auto; padding: 64px 32px 24px">
+    <p style="margin: 0 0 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #2E7D6B">RSVP by April 1</p>
+    <h1 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1; color: #C2401F">Are you in?</h1>
+  </section>
+
+  <sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+    <div style="max-width: 880px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+      <p style="margin: 0; font-size: 17px">Answering for <strong>{{party}}</strong>. <button type="button" onClick="{{signOut}}" style="font-family: inherit; background: transparent; color: #3A2416; border: 0; padding: 8px 4px; font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer">Not you?</button></p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{loggedOut}}" hint-placeholder-val="{{ false }}">
+    <section style="max-width: 880px; margin: 0 auto; padding: 24px 32px 120px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 19px; line-height: 1.5">Enter the password from your invitation to RSVP.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; max-width: 560px">
+        <label for="rsvp-pw" style="flex-basis: 100%; font-weight: 700; font-size: 15px">Password</label>
+        <input id="rsvp-pw" type="password" value="{{pw}}" onChange="{{onPw}}" onKeyDown="{{onKey}}" autocomplete="off" style="flex: 1 1 240px; min-width: 0; font-family: inherit; font-size: 18px; padding: 14px 18px; border: 2px solid #3A2416; border-radius: 14px; background: #FFFDF7; color: #3A2416; min-height: 52px; box-sizing: border-box">
+        <button type="button" onClick="{{onLogin}}" style="font-family: inherit; background: #C2401F; color: #FFFDF8; border: 0; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 17px; cursor: pointer; min-height: 52px">Let me in</button>
+      </div>
+      <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin: 0; color: #C2401F; font-weight: 700; font-size: 16px">That password didn’t match. Check your invitation and try again.</p>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{notSubmitted}}" hint-placeholder-val="{{ true }}">
+    <section style="max-width: 880px; margin: 0 auto; padding: 24px 32px 80px; display: flex; flex-direction: column; gap: 24px">
+      <sc-for list="{{guests}}" as="g" hint-placeholder-count="2">
+        <fieldset style="margin: 0; background: #FFFDF8; border: 2px solid #3A2416; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+          <legend style="font-family: 'Shrikhand', Georgia, serif; font-size: 30px; color: #3A2416; padding: 0 12px; background: #FFF7E8; border-radius: 999px">{{g.name}}</legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <button type="button" onClick="{{g.allIn}}" style="font-family: inherit; background: #C2401F; color: #FFFDF8; border: 0; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 17px; cursor: pointer">I’m in for all of it</button>
+            <button type="button" onClick="{{g.allOut}}" style="font-family: inherit; background: transparent; color: #3A2416; border: 2px solid #3A2416; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 17px; cursor: pointer">Sadly can’t make it</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <sc-for list="{{g.events}}" as="ev" hint-placeholder-count="4">
+              <label style="display: flex; gap: 12px; align-items: center; background: #FFF7E8; border-radius: 14px; padding: 14px 16px; min-height: 44px; box-sizing: border-box; cursor: pointer; font-size: 16px">
+                <input type="checkbox" checked="{{ev.checked}}" onChange="{{ev.toggle}}" style="width: 22px; height: 22px; accent-color: #C2401F">
+                <span><strong>{{ev.day}}</strong> · {{ev.name}}</span>
+              </label>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <label for="{{g.dietId}}" style="font-weight: 700; font-size: 15px">Dietary restrictions or allergies</label>
+            <input id="{{g.dietId}}" type="text" value="{{g.diet}}" onChange="{{g.onDiet}}" placeholder="e.g. vegetarian, no shellfish, none" style="font-family: inherit; font-size: 16px; padding: 14px 16px; border: 2px solid #D4A26A; border-radius: 12px; background: #FFFDF7; color: #3A2416; min-height: 44px; box-sizing: border-box">
+          </div>
+        </fieldset>
+      </sc-for>
+      <button type="button" onClick="{{submit}}" style="align-self: flex-start; font-family: inherit; background: #3A2416; color: #FFF7E8; border: 0; padding: 18px 36px; border-radius: 999px; font-weight: 700; font-size: 18px; cursor: pointer">{{sendLabel}}</button>
+      <sc-if value="{{sending}}"><p style="margin: 0; font-size: 16px; color: #6B4A2E">Sending…</p></sc-if>
+      <sc-if value="{{sendErr}}"><p role="alert" style="margin: 0; color: #C2401F; font-weight: 700; font-size: 16px">That didn’t go through. Check your connection and try again.</p></sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+    <section style="max-width: 880px; margin: 0 auto; padding: 24px 32px 80px">
+      <div style="background: #A6E3EA; color: #3A2416; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-size: 44px; color: #C2401F">Grazie!</p>
+        <p style="margin: 0; font-size: 19px; line-height: 1.5">Got it. You can come back and change your answers any time before April 1.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+          <a href="index.html" style="background: #FFC93C; color: #3A2416; padding: 14px 24px; border-radius: 999px; text-decoration: none; font-weight: 700">Back to your trip</a>
+          <button type="button" onClick="{{edit}}" style="font-family: inherit; background: transparent; color: #3A2416; border: 2px solid #3A2416; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; cursor: pointer">Edit answers</button>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { partyId: null, pw: '', err: false, submitted: false, att: null };
+  }
+  parties() {
+    return window.PC_PARTIES;
+  }
+  findParty(id) {
+    return this.parties().filter(function (p) { return p.id === id; })[0] || null;
+  }
+  partyName(p) {
+    var n = p.people;
+    return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1];
+  }
+  defaultAtt(p, stored) {
+    var keys = ['wed', 'thu', 'fri', 'sat'];
+    return p.people.map(function (n, i) {
+      var row = {};
+      keys.forEach(function (k, j) {
+        row[k] = p.ev.charAt(j) === 'Y' && (stored && stored[i] ? !!stored[i][k] : true);
+      });
+      return row;
+    });
+  }
+  select(id) {
+    var p = this.findParty(id);
+    if (!p) return;
+    var stored = null;
+    try { stored = JSON.parse(window.localStorage.getItem('pcRsvp-' + id) || 'null'); } catch (x) {}
+    this.setState({ diet: this.loadDiet(p), sendErr: false, sending: false, partyId: id, att: this.defaultAtt(p, stored), submitted: !!stored, err: false, pw: '' });
+  }
+  componentDidMount() {
+    var saved = null;
+    try { saved = window.localStorage.getItem('pcParty'); } catch (x) {}
+    if (saved) this.select(saved);
+  }
+  login(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var pw = (this.state.pw || '').trim().toLowerCase();
+    var hit = this.parties().filter(function (p) { return p.pw.toLowerCase() === pw; })[0];
+    if (!hit) { this.setState({ err: true }); return; }
+    try { window.localStorage.setItem('pcParty', hit.id); } catch (x) {}
+    this.select(hit.id);
+  }
+  signOut() {
+    try { window.localStorage.removeItem('pcParty'); } catch (x) {}
+    this.setState({ partyId: null, att: null, submitted: false, pw: '', err: false });
+  }
+  currentAtt(p) {
+    return this.state.att && this.state.partyId === p.id ? this.state.att : this.defaultAtt(p, null);
+  }
+  setAll(p, i, val) {
+    var att = this.currentAtt(p).slice();
+    var row = Object.assign({}, att[i]);
+    ['wed', 'thu', 'fri', 'sat'].forEach(function (k, j) { if (p.ev.charAt(j) === 'Y') row[k] = val; });
+    att[i] = row;
+    this.setState({ partyId: p.id, att: att });
+  }
+  toggle(p, i, key) {
+    var att = this.currentAtt(p).slice();
+    var row = Object.assign({}, att[i]);
+    row[key] = !row[key];
+    att[i] = row;
+    this.setState({ partyId: p.id, att: att });
+  }
+  loadDiet(p) {
+    var d = null;
+    try { d = JSON.parse(window.localStorage.getItem('pcDiet-' + p.id) || 'null'); } catch (x) {}
+    return p.people.map(function (n, i) { return d && typeof d[i] === 'string' ? d[i] : ''; });
+  }
+  currentDiet(p) {
+    return this.state.diet && this.state.partyId === p.id ? this.state.diet : p.people.map(function () { return ''; });
+  }
+  setDiet(p, i, v) {
+    var diet = this.currentDiet(p).slice();
+    diet[i] = v;
+    this.setState({ partyId: p.id, diet: diet });
+  }
+  submit(p) {
+    var self = this;
+    var att = this.currentAtt(p);
+    var diet = this.currentDiet(p);
+    var keys = ['wed', 'thu', 'fri', 'sat'];
+    var saveLocal = function () {
+      try { window.localStorage.setItem('pcRsvp-' + p.id, JSON.stringify(att)); } catch (x) {}
+      try { window.localStorage.setItem('pcDiet-' + p.id, JSON.stringify(diet)); } catch (x) {}
+    };
+    if (!(window.PC && window.PC.ready())) {
+      saveLocal();
+      this.setState({ partyId: p.id, att: att, diet: diet, submitted: true, sendErr: false });
+      return;
+    }
+    var rows = [];
+    p.people.forEach(function (name, i) {
+      keys.forEach(function (k, j) {
+        if (p.ev.charAt(j) !== 'Y') return;
+        rows.push({ person: name, event: k, attending: !!att[i][k], dietary: diet[i] || '' });
+      });
+    });
+    this.setState({ sending: true, sendErr: false });
+    window.PC.sb('/rest/v1/rpc/submit_rsvp', {
+      method: 'POST',
+      body: JSON.stringify({ p_party: p.id, p_rows: rows })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('rsvp failed ' + r.status);
+      saveLocal();
+      self.setState({ partyId: p.id, att: att, diet: diet, submitted: true, sending: false });
+      try { window.scrollTo(0, 0); } catch (x) {}
+    }).catch(function (err) {
+      console.error(err);
+      self.setState({ sending: false, sendErr: true });
+    });
+  }
+  renderVals() {
+    const self = this;
+    const P = this.findParty(this.state.partyId) || this.findParty(this.props.preview);
+    const loggedIn = !!P;
+    const G = P || this.parties()[0];
+    const evs = [
+      { key: 'wed', day: 'Wed', name: 'Welcome Dinner' },
+      { key: 'thu', day: 'Thu', name: 'Pizza Pool Party' },
+      { key: 'fri', day: 'Fri', name: 'Rehearsal Dinner' },
+      { key: 'sat', day: 'Sat', name: 'The Wedding' }
+    ].filter(function (e, j) { return G.ev.charAt(j) === 'Y'; });
+    const att = this.currentAtt(G);
+    const guests = G.people.map(function (name, i) {
+      return {
+        name: name,
+        diet: self.currentDiet(G)[i],
+        onDiet: function (e) { self.setDiet(G, i, e.target.value); },
+        dietId: 'diet-' + G.id + '-' + i,
+        allIn: function () { self.setAll(G, i, true); },
+        allOut: function () { self.setAll(G, i, false); },
+        events: evs.map(function (e) {
+          return { day: e.day, name: e.name, checked: !!att[i][e.key], toggle: function () { self.toggle(G, i, e.key); } };
+        })
+      };
+    });
+    const done = this.state.submitted && this.state.partyId === G.id;
+    return {
+      guests: guests,
+      party: this.partyName(G),
+      sending: !!this.state.sending,
+      sendErr: !!this.state.sendErr,
+      sendLabel: G.people.length === 1 ? 'Send my RSVP' : 'Send our RSVP',
+      loggedIn: loggedIn,
+      loggedOut: !loggedIn,
+      submitted: loggedIn && done,
+      notSubmitted: loggedIn && !done,
+      pw: this.state.pw,
+      err: this.state.err,
+      onPw: function (e) { self.setState({ pw: e.target.value, err: false }); },
+      onLogin: function () { self.login(); },
+      onKey: function (e) { if (e && e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); self.login(); } },
+      signOut: function () { self.signOut(); },
+      submit: function () { self.submit(G); },
+      edit: function () { self.setState({ partyId: G.id, submitted: false }); }
+    };
+  }
+}
+DC.mount(Component, {"preview": "password screen"});
+</script>
+</body>
+</html>

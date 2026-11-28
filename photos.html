@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Photobook · Pat &amp; Claire</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Shrikhand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7E8}
+a{color:#C2401F}a:hover{color:#8E2C14}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A2416; background: #FFF7E8; min-height: 100vh">
+
+  <header style="background: #FFC93C; color: #3A2416">
+    <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="font-family: 'Shrikhand', Georgia, serif; font-size: 28px; color: #C2401F; text-decoration: none">Pat &amp; Claire</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <a href="index.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Your Trip</a>
+        <a href="rsvp.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">RSVP</a>
+        <a href="guide.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Lucca Guide</a>
+        <a href="travel.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Travel &amp; FAQ</a>
+        <a href="photos.html" style="color: #FFF7E8; background: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px">Photobook</a>
+        <a href="songs.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Songs</a>
+      </div>
+    </nav>
+  </header>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 24px">
+    <p style="margin: 0 0 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #2E7D6B">Photobook</p>
+    <h1 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1; color: #C2401F">A few of our favorites</h1>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 96px">
+    <div style="columns: 4 240px; column-gap: 32px">
+      <sc-for list="{{photos}}" as="p" hint-placeholder-count="8">
+        <figure style="break-inside: avoid; display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 32px; background: #FFFDF8; padding: 12px 12px 36px; box-shadow: 0 8px 22px rgba(58,36,22,0.16); transform: {{p.rot}}">
+          <img src="{{p.src}}" alt="{{p.alt}}" loading="lazy" style="display: block; width: 100%; height: auto">
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const photos = [
+      { id: '85041b2fca3948bf1525302d5c4da63a', alt: 'Pat and Claire on a rooftop terrace at sunset', pos: 'center 30%' },
+      { id: 'da66401a1e30ca11b36b0645ef9a965a', alt: 'Pat and Claire at a wedding on the coast at sunset', pos: 'center' },
+      { id: '9ee06883eac4ad16b87a14fbd0e47560', alt: 'Pat, Claire, and family at a coastal overlook', pos: 'center 45%' },
+      { id: 'c1999a64d61b8d8fc79999152f8a7966', alt: 'The view from a villa window over the hills outside Lucca', pos: 'center 60%' },
+      { id: '4159bf7991b9ab5e6171c15eb54b1edb', alt: 'Pat and Claire taking a selfie in a sunny field', pos: 'center' },
+      { id: '082157d53097436ea2acdf323534129b', alt: 'Pat and Claire on a rocky mountain summit', pos: '55% center' },
+      { id: 'ec4cb886e29a8cda2e8d8baa0ae1215c', alt: 'Claire and family at a red picnic table', pos: 'center 60%' },
+      { id: '664a55ea7a93500cbe95a55b0298e91b', alt: 'The view over the hills outside Lucca', pos: 'center' },
+      { id: 'c6135064b889df2e81adf5dd5438ea87', alt: 'Pat and Claire in holiday costumes with the dog dressed as a snowman', pos: 'center 40%' },
+      { id: '4d67308bcd7ec39c4a90d3e3cf1c15d4', alt: 'Pat carrying the puppy in a backpack and giving a thumbs up', pos: 'center 40%' },
+      { id: '3945f75771347b8616d561627b1a32e7', alt: 'Pat, Claire, and friends at a night soccer game', pos: '30% center' },
+      { id: '0dc4c3ee9915b7cf6f5e851c31989406', alt: 'Claire holding the dog by the river in Pittsburgh', pos: 'center 65%' },
+      { id: '0dc1323efe402ea6f1ca94e775ae002d', alt: 'Pat and Claire photoshopped into an NBA game', pos: 'center 30%' },
+      { id: 'cf8bffd47bbf63de2782e3c92b5b561d', alt: 'Selfie of Pat, Claire, and the dog on a cloudy day', pos: 'center 60%' },
+      { id: '4e8d4405d086a23137dbafcf2e45da91', alt: 'Claire cheering on a snowfield above the mountains', pos: '57% center' },
+      { id: 'fdaa798f9b65f553841518ca9c4728e8', alt: 'Pat and Claire taking a selfie above a fjord', pos: 'center 60%' },
+      { id: '896076ce10a202981467f03ced6a45b6', alt: 'Pat, Claire, and friends in Halloween costumes', pos: 'center 40%' },
+      { id: 'a637aac422910c199796aa2cb3cd10c9', alt: 'Claire swimming in a fjord', pos: 'center 70%' },
+      { id: 'eddd8a6963999597c91a3133b041b970', alt: 'Claire bundled up in a puffy jacket on a ferry deck', pos: 'center 55%' },
+      { id: '10575ebf18e33092a1b0821d163bd3d6', alt: 'Pat, Claire, and friends outside the arena in Raleigh', pos: 'center 70%' },
+      { id: '957427a7d970bca2933b2fa8d4c57085', alt: 'Claire striking a pose on the Flam Railway train', pos: '72% center' },
+      { id: 'ba28db10ca00dc48b076f4fac6caf0a6', alt: 'Friends and family at a Tuscan pool party', pos: 'center 60%' },
+      { id: 'afe932741beb56ad12b2c3e7d54a8a7f', alt: 'Pat and Claire at a dinner table', pos: '60% center' },
+      { id: '87a81f75ca56fb559c129f121c76470c', alt: 'Claire lying in the grass with the puppy', pos: '45% center' },
+      { id: '9e63eb0ec6f8fe9c96725030950772d9', alt: 'Pat, Claire, and a friend at a holiday party', pos: 'center 35%' },
+      { id: 'c0cf13f92a48c28f5f4b4b4d9860cb75', alt: 'Pat, Claire, and a friend in Red Wings jerseys at a hockey game', pos: 'center 40%' },
+      { id: '952d67a02c64eb925793dca071f26c5c', alt: 'Claire wrapped in a blanket on a misty beach', pos: '80% center' },
+      { id: '09e37d14c0ff18f33aa66acfaf6bb45c', alt: 'Pat, Claire, and friends taking a selfie at a hockey game', pos: 'center 40%' },
+      { id: '1f4333ddb8a9ef7fc1810357d2554ca9', alt: 'Pat and Claire at a graduation', pos: '50% center' },
+      { id: 'e9fe62bb4652a49be4a1a3578e5cdb5f', alt: 'Pat and Claire on a mountain overlook', pos: '72% center' },
+      { id: 'fad56a2d18c8fa8b104a1933fd09c8b0', alt: 'Pat and Claire taking a selfie on a bus', pos: 'center' },
+      { id: '909619e4547d1b32948bccb4739f08d5', alt: 'Pat and Claire at an alpine lake', pos: 'center 45%' },
+      { id: '9710d6b6b3ac367c440a9adbfe1d77c6', alt: 'Claire smiling in front of Big Ben', pos: 'center 70%' },
+      { id: '9f7421eef0505eaa4b65c79f7395b8e4', alt: 'Claire driving a tractor', pos: 'center 45%' },
+      { id: '9deb69d0da8cfda1d576e9f3b2438411', alt: 'Claire hiking with trekking poles', pos: 'center 55%' },
+      { id: '81b98ddbd6f7b6cdf3e043bb933c8ecf', alt: 'Pat, Claire, and the dog walking along the beach', pos: 'center 60%' },
+      { id: 'd4f68392d7dfb5d1a834032c1179c416', alt: 'Claire on a scooter', pos: 'center 30%' },
+      { id: 'cc91c60b219cc194a34d329796dbef50', alt: 'Claire hiking above a mountain valley', pos: 'center 60%' },
+      { id: '421fde13cb8671d1e61ecd4d0714397e', alt: 'An open window looking out over the Tuscan hills', pos: 'center' },
+      { id: '691c293c6750b8b81c1402d6189c5dd9', alt: 'Pat and Claire on a dock at sunset', pos: 'center 55%' },
+      { id: 'f0b9f8aa6b893823a5140fc2624957b0', alt: 'Claire with family at an outdoor table', pos: 'center 45%' },
+      { id: '063ccc9de74cd7998af8e66bed140a95', alt: 'Claire sprawled out on a rock at a mountain overlook', pos: 'center 60%' }
+    ];
+    const tilts = ['-2deg', '1.5deg', '-1deg', '2.5deg', '0.5deg', '-1.5deg', '2deg'];
+    return {
+      photos: photos.map(function (p, i) {
+        return { src: 'img/' + p.id + '.jpg', alt: p.alt, rot: 'rotate(' + tilts[i % tilts.length] + ')' };
+      })
+    };
+  }
+}
+DC.mount(Component, {});
+</script>
+</body>
+</html>

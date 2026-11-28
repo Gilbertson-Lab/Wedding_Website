@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Trip · Pat &amp; Claire</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Shrikhand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7E8}
+a{color:#C2401F}a:hover{color:#8E2C14}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A2416; background: #FFF7E8; min-height: 100vh; overflow-x: clip">
+
+  <header style="background: #FFC93C; color: #3A2416">
+    <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="font-family: 'Shrikhand', Georgia, serif; font-size: 28px; color: #C2401F; text-decoration: none">Pat &amp; Claire</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <a href="index.html" style="color: #FFF7E8; background: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px">Your Trip</a>
+        <a href="rsvp.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">RSVP</a>
+        <a href="guide.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Lucca Guide</a>
+        <a href="travel.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Travel &amp; FAQ</a>
+        <a href="photos.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Photobook</a>
+        <a href="songs.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Songs</a>
+      </div>
+    </nav>
+  </header>
+
+  <sc-if value="{{loggedOut}}" hint-placeholder-val="{{ false }}">
+    <section style="max-width: 640px; margin: 0 auto; padding: 96px 32px 140px; display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #2E7D6B">Lucca, Toscana · August 25 to 29, 2027</p>
+      <h1 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 80px; line-height: 0.95; color: #C2401F">Ciao!</h1>
+      <p style="margin: 0; font-size: 20px; line-height: 1.5">Enter the password from your invitation to see your trip.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+        <label for="guest-pw" style="flex-basis: 100%; font-weight: 700; font-size: 15px">Password</label>
+        <input id="guest-pw" type="password" value="{{pw}}" onChange="{{onPw}}" onKeyDown="{{onKey}}" autocomplete="off" style="flex: 1 1 260px; min-width: 0; font-family: inherit; font-size: 18px; padding: 14px 18px; border: 2px solid #3A2416; border-radius: 14px; background: #FFFDF7; color: #3A2416; min-height: 52px; box-sizing: border-box">
+        <button type="button" onClick="{{onLogin}}" style="font-family: inherit; background: #C2401F; color: #FFFDF8; border: 0; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 17px; cursor: pointer; min-height: 52px">Let me in</button>
+      </div>
+      <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin: 0; color: #C2401F; font-weight: 700; font-size: 16px">That password didn’t match. Check your invitation and try again.</p>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{loggedIn}}" hint-placeholder-val="{{ true }}">
+  <section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #2E7D6B">Lucca, Toscana · August 25 to 29, 2027</p>
+      <h1 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 88px; line-height: 0.95; color: #C2401F">Ciao, {{party}}!</h1>
+      <p style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 560px">Yinz coming to Tuscany! We can’t wait to celebrate with you all!</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+        <a href="rsvp.html" style="background: #C2401F; color: #FFFDF8; padding: 16px 28px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 17px">RSVP for your events</a>
+        <a href="#week" style="background: transparent; color: #3A2416; border: 2px solid #3A2416; padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 17px">See your week</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; position: relative; padding-top: 64px; box-sizing: border-box">
+      <figure style="margin: 0; position: relative; transform: rotate(-4deg); background: #FFFDF8; padding: 14px 14px 18px; box-shadow: 0 10px 30px rgba(42,26,18,0.18); width: 320px; max-width: 100%">
+        <div style="position: relative; height: 340px; overflow: hidden; background: #FCE3C4">
+          <sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+            <img src="{{s.src}}" alt="{{s.alt}}" aria-hidden="{{s.hidden}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{s.pos}}; opacity: {{s.opacity}}; transition: opacity 1.2s ease">
+          </sc-for>
+        </div>
+        <figcaption style="font-family: 'Shrikhand', Georgia, serif; font-size: 20px; color: #C2401F; margin-top: 12px; text-align: center">Greetings from Lucca</figcaption>
+        <div style="position: absolute; top: -62px; right: -62px; z-index: 2; width: 110px; height: 110px; border-radius: 50%; background: #FFFFFF; border: 4px solid #3A2416; overflow: hidden; box-sizing: border-box; transform: rotate(12deg)">
+          <img src="img/b731cfa651e06ba6e592c72e2f6ac1e3.jpg" alt="Cartoon of our dog, tongue out" style="display: block; width: 100%; height: 100%; object-fit: cover">
+        </div>
+        <div style="position: absolute; top: -92px; right: 64px; z-index: 2; width: 116px; height: 108px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 3px solid #3A2416; border-radius: 50%; padding: 10px; font-family: 'Shrikhand', Georgia, serif; font-size: 17px; line-height: 1.15; color: #C2401F; transform: rotate(6deg)">Get your<br>passport!<svg aria-hidden="true" viewBox="0 0 34 34" style="position: absolute; top: 64%; right: -26px; width: 34px; height: 34px; margin-top: -17px; transform: rotate(105deg)"><polygon points="8,34 26,34 14,2" fill="#FFFFFF"></polygon><polyline points="8,31 14,2 26,31" fill="none" stroke="#3A2416" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline></svg></div>
+      </figure>
+      <svg aria-hidden="true" viewBox="0 0 140 150" style="position: absolute; bottom: -58px; left: calc(50% - 222px); z-index: 2; width: 110px; transform: rotate(-14deg)">
+        <path d="M14 22 Q70 2 126 22 L70 144 Z" fill="#FFC93C" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M10 22 Q70 -2 130 22 Q132 36 124 40 Q70 18 16 40 Q8 36 10 22 Z" fill="#E9A35A" stroke="#3A2416" stroke-width="5" stroke-linejoin="round"></path>
+        <circle cx="52" cy="58" r="11" fill="#C2401F" stroke="#3A2416" stroke-width="4"></circle>
+        <circle cx="88" cy="62" r="10" fill="#C2401F" stroke="#3A2416" stroke-width="4"></circle>
+        <circle cx="70" cy="94" r="9" fill="#C2401F" stroke="#3A2416" stroke-width="4"></circle>
+        <path d="M96 82 Q100 96 94 104" fill="none" stroke="#3A2416" stroke-width="4" stroke-linecap="round"></path>
+        <circle cx="94" cy="108" r="4" fill="#FFC93C" stroke="#3A2416" stroke-width="3"></circle>
+      </svg>
+    </div>
+  </section>
+
+  <svg aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none" style="display: block; width: 100%; height: 40px">
+    <path d="M0 20 Q60 0 120 20 T240 20 T360 20 T480 20 T600 20 T720 20 T840 20 T960 20 T1080 20 T1200 20 T1320 20 T1440 20 V40 H0 Z" fill="#A6E3EA"></path>
+  </svg>
+  <section style="background: #A6E3EA; color: #3A2416">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+      <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #3A2416">Where you’re sleeping</p>
+        <h2 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1">{{lodging.name}}</h2>
+        <p style="margin: 0; font-size: 19px; line-height: 1.5">Everyone is either at the villa or right next door, so you can walk to everything. Your stay is on us.</p>
+        <dl style="margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+          <div><dt style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A2416; font-weight: 700">Address</dt><dd style="margin: 6px 0 0; font-size: 17px">{{lodging.address}}</dd></div>
+          <div><dt style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A2416; font-weight: 700">Check in / out</dt><dd style="margin: 6px 0 0; font-size: 17px">{{lodging.dates}}</dd></div>
+          <div><dt style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A2416; font-weight: 700">Housemates</dt><dd style="margin: 6px 0 0; font-size: 17px">{{lodging.housemates}}</dd></div>
+        </dl>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+          <p style="margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A2416; font-weight: 700">In the house</p>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{lodging.amenities}}" as="am" hint-placeholder-count="8">
+              <li style="background: #FFFDF8; border: 2px solid #3A2416; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 500">{{am}}</li>
+            </sc-for>
+          </ul>
+          <sc-if value="{{lodging.noAC}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; background: #FFC93C; border-radius: 14px; padding: 12px 16px; font-size: 16px; line-height: 1.45"><strong>No air conditioning here, sorry.</strong></p>
+          </sc-if>
+        </div>
+      </div>
+      <sc-if value="{{lodging.hasShow}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <div style="position: relative; height: 300px; overflow: hidden; border-radius: 16px; border: 3px solid #3A2416; background: #EAF8FA">
+            <sc-for list="{{vbSlides}}" as="s" hint-placeholder-count="1">
+              <img src="{{s.src}}" alt="{{s.alt}}" aria-hidden="{{s.hidden}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{s.pos}}; opacity: {{s.opacity}}; transition: opacity 1.2s ease">
+            </sc-for>
+          </div>
+          <sc-if value="{{lodging.isVB}}" hint-placeholder-val="{{ true }}"><a href="https://villabarsocchini.it/en/" target="_blank" rel="noopener" style="align-self: flex-start; padding: 6px 0; color: #3A2416; font-size: 16px; font-weight: 700">Visit the villa’s website</a></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{lodging.noShow}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1 1 340px; min-width: 0; height: 300px; background: #EAF8FA; border: 2px dashed #3A8C98; border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; color: #2F5F66; font-size: 15px">[Photo: your lodging]</div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section id="week" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+    <p style="margin: 0 0 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #2E7D6B">Your week</p>
+    <h2 style="margin: 0 0 32px; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 52px; color: #C2401F">What you’re invited to</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+      <sc-for list="{{events}}" as="ev" hint-placeholder-count="4">
+        <sc-if value="{{ev.featured}}" hint-placeholder-val="{{ false }}">
+          <article style="background: #C2401F; color: #FFFDF8; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+            <p style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-size: 24px; color: #FFC93C">{{ev.day}} · {{ev.date}}</p>
+            <h3 style="margin: 0; font-size: 28px; font-weight: 700">{{ev.name}}</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; white-space: pre-line">{{ev.note}}</p>
+            <p style="margin: 0; font-size: 15px"><strong>When:</strong> Details to follow<br><strong>Where:</strong> {{ev.place}}<sc-if value="{{ev.hasDress}}" hint-placeholder-val="{{ true }}"><br><strong>Wear:</strong> {{ev.dress}}</sc-if></p>
+            <span style="align-self: flex-start; background: #FFFDF8; color: #3A2416; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">{{ev.status}}</span>
+          </article>
+        </sc-if>
+        <sc-if value="{{ev.plain}}" hint-placeholder-val="{{ true }}">
+          <article style="background: #FFFDF8; border: 2px solid #3A2416; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+            <p style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-size: 22px; color: #2E7D6B">{{ev.day}} · {{ev.date}}</p>
+            <h3 style="margin: 0; font-size: 26px; font-weight: 700">{{ev.name}}</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">{{ev.note}}</p>
+            <p style="margin: 0; font-size: 15px"><strong>When:</strong> Details to follow<br><strong>Where:</strong> {{ev.place}}<sc-if value="{{ev.hasDress}}" hint-placeholder-val="{{ true }}"><br><strong>Wear:</strong> {{ev.dress}}</sc-if></p>
+            <span style="align-self: flex-start; background: #FFC93C; color: #3A2416; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">{{ev.status}}</span>
+          </article>
+        </sc-if>
+      </sc-for>
+    </div>
+    <p style="margin: 24px 0 0; font-size: 16px; color: #6B4A2E"><strong>Sunday, August 29:</strong> checkout, sadly. Ideas for your free time are in the <a href="guide.html">Lucca Guide</a>.</p>
+  </section>
+
+  <section style="background: #FFC93C">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+      <div style="flex: 999 1 420px; min-width: 0">
+        <h2 style="margin: 0 0 8px; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 44px; color: #3A2416">Are you in?</h2>
+        <p style="margin: 0; font-size: 18px; color: #3A2416">One tap if you’re coming to everything. Tell us what you don’t eat while you’re there.</p>
+      </div>
+      <a href="rsvp.html" style="background: #3A2416; color: #FFF7E8; padding: 18px 32px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 18px">RSVP now</a>
+    </div>
+  </section>
+
+  <footer style="background: #FFC2CF; color: #3A2416">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
+      <div style="flex: 1 1 280px; min-width: 0">
+        <p style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-size: 26px; color: #8E2C14">If you have any questions, do not hesitate to reach out!</p>
+      </div>
+      <div style="flex: 1 1 280px; min-width: 0; font-size: 15px; color: #3A2416; align-self: flex-end">This page is just for {{party}}. Please don’t share your password.<br><button type="button" onClick="{{signOut}}" style="margin-top: 8px; font-family: inherit; background: transparent; color: #3A2416; border: 0; padding: 8px 0; font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer">Not you? Switch guest</button></div>
+    </div>
+  </footer>
+  </sc-if>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slide: 0, vb: 0, partyId: null, pw: '', err: false };
+  }
+  parties() {
+    return window.PC_PARTIES;
+  }
+  findParty(id) {
+    return this.parties().filter(function (p) { return p.id === id; })[0] || null;
+  }
+  partyName(p) {
+    var n = p.people;
+    return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' & ' + n[n.length - 1];
+  }
+  login(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var pw = (this.state.pw || '').trim().toLowerCase();
+    var hit = this.parties().filter(function (p) { return p.pw.toLowerCase() === pw; })[0];
+    if (!hit) { this.setState({ err: true }); return; }
+    try { window.localStorage.setItem('pcParty', hit.id); } catch (x) {}
+    this.setState({ partyId: hit.id, err: false, pw: '' });
+  }
+  signOut() {
+    try { window.localStorage.removeItem('pcParty'); } catch (x) {}
+    this.setState({ partyId: null, pw: '', err: false });
+  }
+  componentDidMount() {
+    var saved = null;
+    try { saved = window.localStorage.getItem('pcParty'); } catch (x) {}
+    if (saved && this.findParty(saved)) this.setState({ partyId: saved });
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    var self = this;
+    this.timer = setInterval(function () { self.setState({ slide: (self.state.slide + 1) % 45, vb: (self.state.vb + 1) % 8 }); }, 4000);
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  renderVals() {
+    const self = this;
+    const P = this.findParty(this.state.partyId) || this.findParty(this.props.preview);
+    const loggedIn = !!P;
+    const G = P || this.parties()[0];
+    const KEYS = ['wed', 'thu', 'fri', 'sat'];
+    let rs = null;
+    try { rs = JSON.parse(window.localStorage.getItem('pcRsvp-' + G.id) || 'null'); } catch (x) {}
+    const statusFor = function (k) {
+      if (!rs || !rs.length) return 'RSVP by Apr 1';
+      return rs.some(function (r) { return r && r[k]; }) ? 'Going' : 'Not going';
+    };
+    const photos = [
+      { id: '85041b2fca3948bf1525302d5c4da63a', alt: 'Pat and Claire on a rooftop terrace at sunset', pos: 'center 30%' },
+      { id: 'feb00560d22594a798bc3e78af18093c', alt: 'Claire laughing in a hospital gown', pos: 'center 35%' },
+      { id: 'da66401a1e30ca11b36b0645ef9a965a', alt: 'Pat and Claire at a wedding on the coast at sunset', pos: 'center' },
+      { id: '9ee06883eac4ad16b87a14fbd0e47560', alt: 'Pat, Claire, and family at a coastal overlook', pos: 'center 45%' },
+      { id: 'c1999a64d61b8d8fc79999152f8a7966', alt: 'The view from a villa window over the hills outside Lucca', pos: 'center 60%' },
+      { id: '4159bf7991b9ab5e6171c15eb54b1edb', alt: 'Pat and Claire taking a selfie in a sunny field', pos: 'center' },
+      { id: '082157d53097436ea2acdf323534129b', alt: 'Pat and Claire on a rocky mountain summit', pos: '55% center' },
+      { id: 'ec4cb886e29a8cda2e8d8baa0ae1215c', alt: 'Claire and family at a red picnic table', pos: 'center 60%' },
+      { id: '664a55ea7a93500cbe95a55b0298e91b', alt: 'The view over the hills outside Lucca', pos: 'center' },
+      { id: 'c6135064b889df2e81adf5dd5438ea87', alt: 'Pat and Claire in holiday costumes with the dog dressed as a snowman', pos: 'center 40%' },
+      { id: '4d67308bcd7ec39c4a90d3e3cf1c15d4', alt: 'Pat carrying the puppy in a backpack and giving a thumbs up', pos: 'center 40%' },
+      { id: '3945f75771347b8616d561627b1a32e7', alt: 'Pat, Claire, and friends at a night soccer game', pos: '30% center' },
+      { id: '0dc4c3ee9915b7cf6f5e851c31989406', alt: 'Claire holding the dog by the river in Pittsburgh', pos: 'center 65%' },
+      { id: '0dc1323efe402ea6f1ca94e775ae002d', alt: 'Pat and Claire photoshopped into an NBA game', pos: 'center 30%' },
+      { id: 'cf8bffd47bbf63de2782e3c92b5b561d', alt: 'Selfie of Pat, Claire, and the dog on a cloudy day', pos: 'center 60%' },
+      { id: '4e8d4405d086a23137dbafcf2e45da91', alt: 'Claire cheering on a snowfield above the mountains', pos: '57% center' },
+      { id: '85b2f9a155d04aa7c2023de41b0a792a', alt: 'Pat and Claire in matching galaxy fanny packs', pos: 'center 40%' },
+      { id: 'fdaa798f9b65f553841518ca9c4728e8', alt: 'Pat and Claire taking a selfie above a fjord', pos: 'center 60%' },
+      { id: '896076ce10a202981467f03ced6a45b6', alt: 'Pat, Claire, and friends in Halloween costumes', pos: 'center 40%' },
+      { id: 'a637aac422910c199796aa2cb3cd10c9', alt: 'Claire swimming in a fjord', pos: 'center 70%' },
+      { id: 'eddd8a6963999597c91a3133b041b970', alt: 'Claire bundled up in a puffy jacket on a ferry deck', pos: 'center 55%' },
+      { id: '10575ebf18e33092a1b0821d163bd3d6', alt: 'Pat, Claire, and friends outside the arena in Raleigh', pos: 'center 70%' },
+      { id: '957427a7d970bca2933b2fa8d4c57085', alt: 'Claire striking a pose on the Flam Railway train', pos: '72% center' },
+      { id: 'ba28db10ca00dc48b076f4fac6caf0a6', alt: 'Friends and family at a Tuscan pool party', pos: 'center 60%' },
+      { id: 'afe932741beb56ad12b2c3e7d54a8a7f', alt: 'Pat and Claire at a dinner table', pos: '60% center' },
+      { id: '87a81f75ca56fb559c129f121c76470c', alt: 'Claire lying in the grass with the puppy', pos: '45% center' },
+      { id: '9e63eb0ec6f8fe9c96725030950772d9', alt: 'Pat, Claire, and a friend at a holiday party', pos: 'center 35%' },
+      { id: 'c0cf13f92a48c28f5f4b4b4d9860cb75', alt: 'Pat, Claire, and a friend in Red Wings jerseys at a hockey game', pos: 'center 40%' },
+      { id: '952d67a02c64eb925793dca071f26c5c', alt: 'Claire wrapped in a blanket on a misty beach', pos: '80% center' },
+      { id: 'a551bfbdcb0a9a0bbcd48b1c6a45b400', alt: 'Pat and Claire dressed up for a formal', pos: 'center 35%' },
+      { id: '09e37d14c0ff18f33aa66acfaf6bb45c', alt: 'Pat, Claire, and friends taking a selfie at a hockey game', pos: 'center 40%' },
+      { id: '1f4333ddb8a9ef7fc1810357d2554ca9', alt: 'Pat and Claire at a graduation', pos: '50% center' },
+      { id: 'e9fe62bb4652a49be4a1a3578e5cdb5f', alt: 'Pat and Claire on a mountain overlook', pos: '72% center' },
+      { id: 'fad56a2d18c8fa8b104a1933fd09c8b0', alt: 'Pat and Claire taking a selfie on a bus', pos: 'center' },
+      { id: '909619e4547d1b32948bccb4739f08d5', alt: 'Pat and Claire at an alpine lake', pos: 'center 45%' },
+      { id: '9710d6b6b3ac367c440a9adbfe1d77c6', alt: 'Claire smiling in front of Big Ben', pos: 'center 70%' },
+      { id: '9f7421eef0505eaa4b65c79f7395b8e4', alt: 'Claire driving a tractor', pos: 'center 45%' },
+      { id: '9deb69d0da8cfda1d576e9f3b2438411', alt: 'Claire hiking with trekking poles', pos: 'center 55%' },
+      { id: '81b98ddbd6f7b6cdf3e043bb933c8ecf', alt: 'Pat, Claire, and the dog walking along the beach', pos: 'center 60%' },
+      { id: 'd4f68392d7dfb5d1a834032c1179c416', alt: 'Claire on a scooter', pos: 'center 30%' },
+      { id: 'cc91c60b219cc194a34d329796dbef50', alt: 'Claire hiking above a mountain valley', pos: 'center 60%' },
+      { id: '421fde13cb8671d1e61ecd4d0714397e', alt: 'An open window looking out over the Tuscan hills', pos: 'center' },
+      { id: '691c293c6750b8b81c1402d6189c5dd9', alt: 'Pat and Claire on a dock at sunset', pos: 'center 55%' },
+      { id: 'f0b9f8aa6b893823a5140fc2624957b0', alt: 'Claire with family at an outdoor table', pos: 'center 45%' },
+      { id: '063ccc9de74cd7998af8e66bed140a95', alt: 'Claire sprawled out on a rock at a mountain overlook', pos: 'center 60%' }
+    ];
+    const cur = this.state.slide;
+    const slides = photos.map(function (p, i) {
+      return { src: 'img/' + p.id + '.jpg', alt: p.alt, pos: p.pos, opacity: i === cur ? '1' : '0', hidden: i === cur ? 'false' : 'true' };
+    });
+    const events = [
+      { day: 'Wed', date: 'Aug 25', name: 'Welcome Dinner', note: 'A chef cooks for us at the villa to kick off the week.', place: 'Villa Barsocchini', dress: '', status: 'Going' },
+      { day: 'Thu', date: 'Aug 26', name: 'Pizza Pool Party', note: 'Pizza, the pool, and everyone together at the villa. Bring a swimsuit.', place: 'Villa Barsocchini', dress: 'Swimsuit welcome', status: 'Going' },
+      { day: 'Fri', date: 'Aug 27', name: 'Rehearsal Dinner', note: 'Dinner after the rehearsal.', place: 'Details to follow', dress: 'Cocktail attire', status: 'Not yet answered' },
+      { day: 'Sat', date: 'Aug 28', name: 'The Wedding', note: 'Details to come.\nDinner, drinks, and games after the ceremony.', place: 'Villa Barsocchini', dress: 'Cocktail attire', status: 'Going', featured: true }
+    ].map(function (e, i) { return Object.assign({}, e, { key: KEYS[i], featured: !!e.featured, plain: !e.featured, hasDress: !!e.dress, status: statusFor(KEYS[i]) }); }).filter(function (e, i) { return G.ev.charAt(i) === 'Y'; });
+    const vbPhotos = [
+      { id: 'c728ffcf47414610cd8937486a7c7e52', alt: 'Aerial view of Villa Barsocchini with the pool and olive groves', pos: 'center 55%' },
+      { id: '4d8d54ca0ece9fe350f5f5212488fdda', alt: 'The front of Villa Barsocchini with its green door', pos: 'center' },
+      { id: '30dec20dbee4406d1651dfc01e7f19fb', alt: 'A window looking out over the hills', pos: 'center 70%' },
+      { id: '9d2954c86f58cea0efcbb9a5e65c3dfc', alt: 'The dining table under the frescoed loggia', pos: 'center' },
+      { id: 'aa086d057a7c45bff3a8cda1c3c09e82', alt: 'The main sitting room with a beamed ceiling and fireplace', pos: 'center 60%' },
+      { id: 'cc9e06954780a6acf8892bc1aa7f8769', alt: 'A sitting room with tapestries and a red rug', pos: 'center' },
+      { id: '6d004079630db22c81019b7baf479a7a', alt: 'A shaded table beside the pool', pos: 'center' },
+      { id: 'b2f8e4f0a220a2964bec35b3ff584283', alt: 'The garden lawn below the loggia, with mountains beyond', pos: 'center' }
+    ];
+    const vrPhotos = [
+      { id: 'a59105e5c2c346ed252cb985b52f3263', alt: 'Villa Regina at dusk, with lights on and the garden terrace', pos: 'center' },
+      { id: '94dbbf370ccde81d3ed4183dc1fcc2d7', alt: 'The hot tub at Villa Regina looking out over the hills', pos: 'center' },
+      { id: '3713893500f73c8261c8b766fe0930d6', alt: 'The living room at Villa Regina with a beamed ceiling', pos: 'center' },
+      { id: 'ac65b7093589e74f63f9576aec78d575', alt: 'A window at Villa Regina looking out over vineyards and hills', pos: 'center 65%' }
+    ];
+    const vaPhotos = [
+      { id: '1441cd45d38f6b9ea90a70e64c977801', alt: 'Aerial view of Villa Angelique among olive groves and vineyards', pos: 'center' },
+      { id: '347a586ac584b06c9e1038f72f6e884e', alt: 'A long outdoor table set for lunch beside Villa Angelique', pos: 'center' },
+      { id: '6b9c5b43318ae70f725c29c190d15bc8', alt: 'The garden at Villa Angelique at dusk, with the table, hot tub and glass pavilion', pos: 'center' },
+      { id: '6c2ef7ff42129774053884b78a5efe39', alt: 'The kitchen and dining table at Villa Angelique under wood beams', pos: 'center' }
+    ];
+    const lodgingPhotos = { 'Villa Barsocchini': vbPhotos, 'Villa Regina': vrPhotos, 'Villa Angelique': vaPhotos };
+    const addresses = { 'Villa Barsocchini': 'Via della Cappella 1898, 55100 Lucca', 'Villa Regina': 'Via della Cappella 980, 55100 Lucca', 'Villa Angelique': 'Via della Cappella 980, 55100 Lucca' };
+    const others = this.parties().filter(function (p) { return p.lodging === G.lodging && p.id !== G.id; });
+    const groups = [];
+    others.forEach(function (p) { if (p.group && groups.indexOf(p.group) === -1) groups.push(p.group); });
+    const mates = groups.concat(others.filter(function (p) { return !p.group; }).map(function (p) { return self.partyName(p); }));
+    const lodging = { name: G.lodging, address: addresses[G.lodging] || '[Address]', room: '[Room]', housemates: mates.length ? mates.join(' · ') : 'Just you', dates: 'Wed, Aug 25 / Sun, Aug 29' };
+    const lphotos = lodgingPhotos[lodging.name] || [];
+    const vcur = lphotos.length ? this.state.vb % lphotos.length : 0;
+    const vbSlides = lphotos.map(function (p, i) {
+      return { src: 'img/' + p.id + '.jpg', alt: p.alt, pos: p.pos, opacity: i === vcur ? '1' : '0', hidden: i === vcur ? 'false' : 'true' };
+    });
+    lodging.isVB = lodging.name === 'Villa Barsocchini';
+    const amenities = {
+      'Villa Barsocchini': ['Pool', 'Full kitchen', 'Washer & dryer', 'Wifi', 'Parking', 'Iron', 'Hair dryer', 'High chair'],
+      'Villa Regina': ['4 bedrooms', '5 bathrooms', 'Air conditioning', 'Hot tub', 'Full kitchen', 'Wifi', 'Parking', 'Iron', 'Hair dryer'],
+      'Villa Angelique': ['5 bedrooms', '5 bathrooms', 'Air conditioning', 'Hot tub', 'Full kitchen', 'Wifi', 'Parking', 'Iron', 'Hair dryer', 'Crib', 'High chair']
+    };
+    lodging.amenities = amenities[lodging.name] || [];
+    lodging.noAC = lodging.isVB;
+    lodging.hasShow = lphotos.length > 0;
+    lodging.noShow = !lodging.hasShow;
+    return {
+      slides: slides,
+      vbSlides: vbSlides,
+      party: this.partyName(G),
+      lodging: lodging,
+      events: events,
+      loggedIn: loggedIn,
+      loggedOut: !loggedIn,
+      pw: this.state.pw,
+      err: this.state.err,
+      onPw: function (e) { self.setState({ pw: e.target.value, err: false }); },
+      onLogin: function () { self.login(); },
+      onKey: function (e) { if (e && e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); self.login(); } },
+      signOut: function () { self.signOut(); }
+    };
+  }
+}
+DC.mount(Component, {"preview": "password screen"});
+</script>
+</body>
+</html>

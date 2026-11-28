@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>You’re the DJ · Pat &amp; Claire</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Shrikhand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7E8}
+a{color:#C2401F}a:hover{color:#8E2C14}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A2416; background: #FFF7E8; min-height: 100vh">
+
+  <header style="background: #FFC93C; color: #3A2416">
+    <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" style="font-family: 'Shrikhand', Georgia, serif; font-size: 28px; color: #C2401F; text-decoration: none">Pat &amp; Claire</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <a href="index.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Your Trip</a>
+        <a href="rsvp.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">RSVP</a>
+        <a href="guide.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Lucca Guide</a>
+        <a href="travel.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Travel &amp; FAQ</a>
+        <a href="photos.html" style="color: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px">Photobook</a>
+        <a href="songs.html" style="color: #FFF7E8; background: #3A2416; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px">Songs</a>
+      </div>
+    </nav>
+  </header>
+
+  <section style="background: #C2401F; color: #FFFDF8">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: #FFFDF8">Song requests</p>
+        <h1 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 96px; line-height: 0.95; color: #FFC93C">You’re the DJ</h1>
+        <p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 580px">Choose songs to go on the night’s playlists!</p>
+      </div>
+      <div style="flex: 1 1 300px; min-width: 0; display: flex; justify-content: center">
+        <svg aria-hidden="true" viewBox="0 0 300 300" style="width: 100%; max-width: 300px">
+          <circle cx="150" cy="150" r="146" fill="#120B07"></circle>
+          <circle cx="150" cy="150" r="120" fill="none" stroke="#3A2A20" stroke-width="2"></circle>
+          <circle cx="150" cy="150" r="100" fill="none" stroke="#3A2A20" stroke-width="2"></circle>
+          <circle cx="150" cy="150" r="80" fill="none" stroke="#3A2A20" stroke-width="2"></circle>
+          <circle cx="150" cy="150" r="56" fill="#FF8FA3"></circle>
+          <circle cx="150" cy="150" r="6" fill="#FFF7E8"></circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 700; font-size: 15px">Which playlist?</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{lists}}" as="pl" hint-placeholder-count="2">
+            <sc-if value="{{pl.active}}" hint-placeholder-val="{{ false }}">
+              <button type="button" aria-pressed="true" onClick="{{pl.pick}}" style="font-family: inherit; background: #C2401F; color: #FFFDF8; border: 2px solid #C2401F; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; cursor: pointer">{{pl.label}}</button>
+            </sc-if>
+            <sc-if value="{{pl.inactive}}" hint-placeholder-val="{{ true }}">
+              <button type="button" aria-pressed="false" onClick="{{pl.pick}}" style="font-family: inherit; background: transparent; color: #3A2416; border: 2px solid #3A2416; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; cursor: pointer">{{pl.label}}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="song-search" style="font-weight: 700; font-size: 15px">Search Apple Music</label>
+        <input id="song-search" type="search" value="{{query}}" onChange="{{onQuery}}" placeholder="Song or artist" style="font-family: inherit; font-size: 18px; padding: 16px 18px; border: 2px solid #3A2416; border-radius: 14px; background: #FFFDF7; color: #3A2416; min-height: 52px; box-sizing: border-box">
+      </div>
+
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{results}}" as="r" hint-placeholder-count="5">
+          <li style="background: #FFFDF8; border-radius: 16px; padding: 12px 14px; display: flex; gap: 14px; align-items: center">
+            <sc-if value="{{r.hasArt}}" hint-placeholder-val="{{ false }}">
+              <img src="{{r.art}}" alt="" style="flex: 0 0 56px; width: 56px; height: 56px; border-radius: 8px; object-fit: cover">
+            </sc-if>
+            <sc-if value="{{r.noArt}}" hint-placeholder-val="{{ true }}">
+              <div aria-hidden="true" style="flex: 0 0 56px; width: 56px; height: 56px; border-radius: 8px; background: #FCE3C4; border: 2px dashed #D4A26A; box-sizing: border-box"></div>
+            </sc-if>
+            <div style="flex: 1 1 auto; min-width: 0">
+              <div style="font-weight: 700; font-size: 17px">{{r.title}}</div>
+              <div style="font-size: 15px; color: #6B4A2E">{{r.artist}}</div>
+            </div>
+            <sc-if value="{{r.canAdd}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{r.add}}" aria-label="Add {{r.title}}" style="font-family: inherit; background: #FFC93C; color: #3A2416; border: 0; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 44px">Add</button>
+            </sc-if>
+            <sc-if value="{{r.added}}" hint-placeholder-val="{{ false }}">
+              <span style="background: #2E7D6B; color: #FFF7E8; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 15px">On the list</span>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ul>
+      <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 16px; color: #6B4A2E">Nothing found. Try the artist’s name.</p>
+      </sc-if>
+      <sc-if value="{{saveError}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 16px; color: #C2401F; font-weight: 700">That one didn’t save. Try again in a minute.</p>
+      </sc-if>
+      <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 16px; color: #6B4A2E">Searching…</p>
+      </sc-if>
+      <sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 16px; color: #6B4A2E">Search isn’t loading right now. Try again in a minute.</p>
+      </sc-if>
+
+      <sc-if value="{{browsing}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+            <h2 style="margin: 0; font-family: 'Shrikhand', Georgia, serif; font-weight: 400; font-size: 30px; color: #C2401F">Already on the {{activeLabel}} list</h2>
+            <span style="font-weight: 700; font-size: 15px; color: #6B4A2E">{{countLabel}}</span>
+          </div>
+          <sc-if value="{{emptyList}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 16px; color: #6B4A2E">Nothing yet. Be the first.</p>
+          </sc-if>
+          <sc-if value="{{hasList}}" hint-placeholder-val="{{ true }}">
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+                <li style="background: #FFFDF8; border-radius: 14px; padding: 10px 12px; display: flex; gap: 12px; align-items: center">
+                  <sc-if value="{{q.hasArt}}" hint-placeholder-val="{{ false }}">
+                    <img src="{{q.art}}" alt="" style="flex: 0 0 44px; width: 44px; height: 44px; border-radius: 6px; object-fit: cover">
+                  </sc-if>
+                  <sc-if value="{{q.noArt}}" hint-placeholder-val="{{ true }}">
+                    <div aria-hidden="true" style="flex: 0 0 44px; width: 44px; height: 44px; border-radius: 6px; background: #FCE3C4"></div>
+                  </sc-if>
+                  <div style="flex: 1 1 auto; min-width: 0">
+                    <div style="font-weight: 700; font-size: 16px">{{q.title}}</div>
+                    <div style="font-size: 14px; color: #6B4A2E">{{q.artist}} · picked by {{q.by}}</div>
+                  </div>
+                </li>
+              </sc-for>
+            </ul>
+          </sc-if>
+          <sc-if value="{{hasMore}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{showAll}}" style="align-self: flex-start; font-family: inherit; background: transparent; color: #3A2416; border: 2px solid #3A2416; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; cursor: pointer">{{moreLabel}}</button>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+
+  </section>
+</div>
+</template>
+<div id="dc-root"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var saved = { dance: [], dinner: [] };
+    try {
+      var s = JSON.parse(localStorage.getItem('pcSongs') || 'null');
+      if (s && s.dance && s.dinner) saved = s;
+    } catch (e) {}
+    this.state = { list: 'dance', query: '', added: saved, results: null, loading: false, failed: false, saveError: false };
+    this.timer = null;
+    this.seq = 0;
+    var self = this;
+    if (this.cfg().url) {
+      setTimeout(function () { self.load(); }, 0);
+      setInterval(function () { self.load(); }, 30000);
+    }
+  }
+  // Supabase project settings. Paste the project URL and the anon public key here.
+  cfg() {
+    var c = window.PC_CONFIG || {};
+    if (!(window.PC && window.PC.ready())) return { url: '', key: '' };
+    return { url: c.supabaseUrl.replace(/\/$/, ''), key: c.supabaseKey };
+  }
+  // Display names for the logged-in party (pcParty holds the party id).
+  who() {
+    var names = {
+      'patrick': ['Patrick', 'Claire'], 'dunn-parents': ['Mom', 'Dad Dunn'], 'andy': ['Andy', 'Maggie'],
+      'chris': ['Chris', 'Audrey', 'Conall'], 'andrew': ['Andrew', 'Claudelle'], 'anna': ['Anna', 'Ivan'],
+      'molly': ['Molly', 'Caleb'], 'hannah': ['Hannah', 'Andrew'], 'bridget': ['Bridget', 'Will'],
+      'niall': ['Niall'], 'mo': ['Mo'], 'bonebrake': ['Bonebrake', 'Sarah'], 'polk': ['Polk'], 'zach': ['Zach'],
+      'barcelo-dad': ['Dad Barcelo'], 'jake': ['Jake', 'Mer', 'Nate'], 'nick': ['Nick', 'Megan', 'Lowell', 'Elaine', 'Jolene'],
+      'neal': ['Neal', 'Susie', 'Leah', 'Cam', 'Creature']
+    };
+    var id = '';
+    try { id = localStorage.getItem('pcParty') || ''; } catch (e) {}
+    var p = names[id];
+    if (!p) return 'a guest';
+    if (p.length === 1) return p[0];
+    if (p.length === 2) return p[0] + ' & ' + p[1];
+    return p[0] + ', ' + p[1] + ' & family';
+  }
+  headers() {
+    var c = this.cfg();
+    return { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' };
+  }
+  load() {
+    var self = this;
+    var c = this.cfg();
+    fetch(c.url + '/rest/v1/song_requests?select=*&order=created_at.asc', { headers: this.headers() })
+      .then(function (r) { if (!r.ok) throw new Error('load failed'); return r.json(); })
+      .then(function (rows) {
+        var added = { dance: [], dinner: [] };
+        rows.forEach(function (x) {
+          if (!added[x.playlist]) return;
+          added[x.playlist].push({ id: x.track_id, title: x.title, artist: x.artist, art: x.artwork_url || '', url: x.track_url || '', by: x.requested_by });
+        });
+        self.setState({ added: added });
+      })
+      .catch(function () {});
+  }
+  request(list, s, by) {
+    var self = this;
+    var c = this.cfg();
+    var party = '';
+    try { party = localStorage.getItem('pcParty') || ''; } catch (e) {}
+    var row = { playlist: list, track_id: s.id, title: s.title, artist: s.artist, artwork_url: s.art || null, track_url: s.url || null, requested_by: by, party_id: party || null };
+    fetch(c.url + '/rest/v1/song_requests', { method: 'POST', headers: this.headers(), body: JSON.stringify(row) })
+      .then(function (r) {
+        // 409 means someone already requested this song for this playlist.
+        if (!r.ok && r.status !== 409) throw new Error('save failed');
+        self.setState({ saveError: false });
+        self.load();
+      })
+      .catch(function () { self.setState({ saveError: true }); self.load(); });
+  }
+  search(q) {
+    var self = this;
+    var n = ++this.seq;
+    if (!q) { self.setState({ results: null, loading: false, failed: false }); return; }
+    self.setState({ loading: true });
+    // Apple's public iTunes Search API. No key needed. country=it limits results to the Italian store.
+    var url = 'https://itunes.apple.com/search?country=it&media=music&entity=song&limit=12&term=' + encodeURIComponent(q);
+    // Apple's documented callback (JSONP) format works from any site without cross-origin headers.
+    new Promise(function (resolve, reject) {
+      var cb = 'pcItunes' + n + '_' + Date.now();
+      var tag = document.createElement('script');
+      var done = function () { try { delete window[cb]; } catch (e) { window[cb] = undefined; } tag.remove(); };
+      var timeout = setTimeout(function () { done(); reject(new Error('timeout')); }, 8000);
+      window[cb] = function (data) { clearTimeout(timeout); done(); resolve(data); };
+      tag.onerror = function () { clearTimeout(timeout); done(); reject(new Error('blocked')); };
+      tag.src = url + '&callback=' + cb;
+      document.head.appendChild(tag);
+    }).then(function (d) {
+      if (n !== self.seq) return;
+      var res = (d.results || []).map(function (t) {
+        return {
+          id: String(t.trackId),
+          title: t.trackName,
+          artist: t.artistName,
+          art: (t.artworkUrl100 || '').replace('100x100', '200x200'),
+          url: t.trackViewUrl || ''
+        };
+      });
+      self.setState({ results: res, loading: false, failed: false });
+    }).catch(function () {
+      if (n !== self.seq) return;
+      self.setState({ results: [], loading: false, failed: true });
+    });
+  }
+  renderVals() {
+    const self = this;
+    const list = this.state.list;
+    const current = this.state.added[list] || [];
+    const addedIds = current.map(function (a) { return a.id; });
+    const shown = this.state.results || [];
+    const results = shown.map(function (s) {
+      const isAdded = addedIds.indexOf(s.id) !== -1;
+      return {
+        title: s.title,
+        artist: s.artist,
+        art: s.art,
+        hasArt: !!s.art,
+        noArt: !s.art,
+        added: isAdded,
+        canAdd: !isAdded,
+        add: function () {
+          const added = Object.assign({}, self.state.added);
+          const by = self.who();
+          added[list] = (self.state.added[list] || []).concat([{ id: s.id, title: s.title, artist: s.artist, art: s.art, url: s.url, by: by }]);
+          self.setState({ added: added });
+          if (self.cfg().url) {
+            self.request(list, s, by);
+          } else {
+            try { localStorage.setItem('pcSongs', JSON.stringify(added)); } catch (e) {}
+          }
+        }
+      };
+    });
+    const labels = { dance: 'After dinner', dinner: 'Dinner' };
+    const lists = ['dance', 'dinner'].map(function (k) {
+      return { label: labels[k], active: k === list, inactive: k !== list, pick: function () { self.setState({ list: k, showAll: false }); } };
+    });
+    const newest = current.slice().reverse();
+    const PREVIEW = 8;
+    const queue = (this.state.showAll ? newest : newest.slice(0, PREVIEW)).map(function (a) {
+      return { title: a.title, artist: a.artist, by: a.by, art: a.art || '', hasArt: !!a.art, noArt: !a.art };
+    });
+    const browsing = !this.state.query.trim();
+    return {
+      lists: lists,
+      query: this.state.query,
+      onQuery: function (e) {
+        const v = e.target.value;
+        self.setState({ query: v });
+        clearTimeout(self.timer);
+        self.timer = setTimeout(function () { self.search(v.trim()); }, 350);
+      },
+      results: results,
+      noResults: this.state.results !== null && results.length === 0 && !this.state.loading,
+      loading: this.state.loading,
+      failed: this.state.failed,
+      saveError: this.state.saveError,
+      queue: queue,
+      browsing: browsing,
+      hasList: browsing && current.length > 0,
+      emptyList: browsing && current.length === 0,
+      countLabel: current.length === 1 ? '1 song' : current.length + ' songs',
+      hasMore: browsing && !this.state.showAll && current.length > PREVIEW,
+      moreLabel: 'Show all ' + current.length,
+      showAll: function () { self.setState({ showAll: true }); },
+      activeLabel: labels[list].toLowerCase()
+    };
+  }
+}
+DC.mount(Component, {});
+</script>
+</body>
+</html>
