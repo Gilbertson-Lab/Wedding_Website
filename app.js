@@ -5,26 +5,27 @@
      people   names, in order
      group    optional family group shown under Housemates
      lodging  Villa Barsocchini, Villa Regina or Villa Angelique
-     ev       four letters for Wed, Thu, Fri, Sat. Y means invited. */
+     ev       four letters for Wed, Thu, Fri, Sat. Y means invited.
+     intro    login animation: 'none', 'basketball' or 'hockey'. */
 window.PC_PARTIES = [
-  { id: 'patrick', pw: 'lovebug', people: ['Patrick', 'Claire'], lodging: 'Villa Barsocchini', ev: 'YYYY' },
-  { id: 'dunn-parents', pw: 'Lucca', people: ['Dad', 'Mom'], group: 'Dunn Family', lodging: 'Villa Barsocchini', ev: 'YYYY' },
-  { id: 'andy', pw: 'lena', people: ['Andy', 'Maggie'], group: 'Dunn Family', lodging: 'Villa Barsocchini', ev: 'YYYY' },
-  { id: 'chris', pw: 'mabel', people: ['Chris', 'Audrey', 'Conall'], group: 'Dunn Family', lodging: 'Villa Barsocchini', ev: 'YYYY' },
-  { id: 'andrew', pw: 'Ilovelarkin', people: ['Andrew', 'Claudelle'], lodging: 'Villa Barsocchini', ev: 'NYNY' },
-  { id: 'anna', pw: 'ericliebl', people: ['Anna', 'Ivan'], lodging: 'Villa Barsocchini', ev: 'NYNY' },
-  { id: 'molly', pw: 'fritabatidos', people: ['Molly', 'Caleb'], lodging: 'Villa Barsocchini', ev: 'NYNY' },
-  { id: 'hannah', pw: 'lasagna', people: ['Hannah', 'Andrew'], lodging: 'Villa Barsocchini', ev: 'NYNY' },
-  { id: 'bridget', pw: 'maltaforever', people: ['Bridget', 'Will'], lodging: 'Villa Barsocchini', ev: 'YYYY' },
-  { id: 'niall', pw: 'gobirds', people: ['Niall'], lodging: 'Villa Regina', ev: 'NYNY' },
-  { id: 'mo', pw: 'yinzer', people: ['Mo'], lodging: 'Villa Regina', ev: 'NYNY' },
-  { id: 'bonebrake', pw: 'shadysidehideaway', people: ['Bonebrake', 'Sarah'], lodging: 'Villa Regina', ev: 'NYNY' },
-  { id: 'polk', pw: 'gobigred', people: ['Polk'], lodging: 'Villa Regina', ev: 'NYNY' },
-  { id: 'zach', pw: 'bushdid911', people: ['Zach'], lodging: 'Villa Regina', ev: 'NYNY' },
-  { id: 'barcelo-dad', pw: 'murphybark', people: ['Dad'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY' },
-  { id: 'jake', pw: 'griddy', people: ['Jake', 'Mer', 'Nate'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY' },
-  { id: 'nick', pw: 'christmaslove', people: ['Nick', 'Megan', 'Lowell', 'Elaine', 'Jolene'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY' },
-  { id: 'neal', pw: 'markov', people: ['Neal', 'Susie', 'Leah', 'Cam', 'Creature'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY' }
+  { id: 'patrick', pw: 'lovebug', people: ['Patrick', 'Claire'], lodging: 'Villa Barsocchini', ev: 'YYYY', intro: 'hockey' },
+  { id: 'dunn-parents', pw: 'lucca', people: ['Dad', 'Mom'], group: 'Dunn Family', lodging: 'Villa Barsocchini', ev: 'YYYY', intro: 'none' },
+  { id: 'andy', pw: 'lena', people: ['Andy', 'Maggie'], group: 'Dunn Family', lodging: 'Villa Barsocchini', ev: 'YYYY', intro: 'basketball' },
+  { id: 'chris', pw: 'mabel', people: ['Chris', 'Audrey', 'Conall'], group: 'Dunn Family', lodging: 'Villa Barsocchini', ev: 'YYYY', intro: 'hockey' },
+  { id: 'andrew', pw: 'Ilovelarkin', people: ['Andrew', 'Claudelle'], lodging: 'Villa Barsocchini', ev: 'NYNY', intro: 'hockey' },
+  { id: 'anna', pw: 'ericliebl', people: ['Anna', 'Ivan'], lodging: 'Villa Barsocchini', ev: 'NYNY', intro: 'basketball' },
+  { id: 'molly', pw: 'fritabatidos', people: ['Molly', 'Caleb'], lodging: 'Villa Barsocchini', ev: 'NYNY', intro: 'basketball' },
+  { id: 'hannah', pw: 'lasagna', people: ['Hannah', 'Andrew'], lodging: 'Villa Barsocchini', ev: 'NYNY', intro: 'hockey' },
+  { id: 'bridget', pw: 'maltaforever', people: ['Bridget', 'Will'], lodging: 'Villa Barsocchini', ev: 'YYYY', intro: 'hockey' },
+  { id: 'niall', pw: 'gobirds', people: ['Niall'], lodging: 'Villa Regina', ev: 'NYNY', intro: 'basketball' },
+  { id: 'mo', pw: 'yinzer', people: ['Mo'], lodging: 'Villa Regina', ev: 'NYNY', intro: 'basketball' },
+  { id: 'bonebrake', pw: 'shadysidehideaway', people: ['Bonebrake', 'Sarah'], lodging: 'Villa Regina', ev: 'NYNY', intro: 'basketball' },
+  { id: 'polk', pw: 'gobigred', people: ['Polk'], lodging: 'Villa Regina', ev: 'NYNY', intro: 'hockey' },
+  { id: 'zach', pw: 'bushdid911', people: ['Zach'], lodging: 'Villa Regina', ev: 'NYNY', intro: 'basketball' },
+  { id: 'barcelo-dad', pw: 'murphybark', people: ['Dad'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY', intro: 'none' },
+  { id: 'jake', pw: 'griddy', people: ['Jake', 'Mer', 'Nate'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY', intro: 'hockey' },
+  { id: 'nick', pw: 'christmaslove', people: ['Nick', 'Megan', 'Lowell', 'Elaine', 'Jolene'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY', intro: 'hockey' },
+  { id: 'neal', pw: 'markov', people: ['Neal', 'Susie', 'Leah', 'Cam', 'Creature'], group: 'Barcelo Family', lodging: 'Villa Angelique', ev: 'YYYY', intro: 'hockey' }
 ];
 
 /* Supabase REST helper. Settings live in config.js. */
