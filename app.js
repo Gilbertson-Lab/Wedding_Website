@@ -49,3 +49,17 @@ window.PC = {
     });
   }
 };
+
+/* Page lock. Every page except Your Trip and RSVP (which have their own
+   password screens) sends visitors who haven't logged in to the password screen. */
+(function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  if (page === 'index.html' || page === 'rsvp.html') return;
+  var id = null;
+  try { id = window.localStorage.getItem('pcParty'); } catch (e) {}
+  var ok = (window.PC_PARTIES || []).some(function (p) { return p.id === id; });
+  if (!ok) {
+    document.documentElement.style.display = 'none';
+    location.replace('index.html');
+  }
+})();
